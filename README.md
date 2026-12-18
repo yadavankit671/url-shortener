@@ -88,6 +88,3 @@ The application will start on port `8080` (`http://localhost:8080`).
 
 ---
 
-## 📝 License
-
-This project is open-source and available under the [MIT License](LICENSE).
