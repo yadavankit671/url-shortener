@@ -26,6 +26,12 @@ public class UrlShortenerService {
 
     public ShortUrl shortenUrl(String originalUrl){
 
+        Optional<ShortUrl> existing = repository.findByOriginalUrl(originalUrl);
+
+        if(repository.existsByOriginalUrl(originalUrl)){
+            return existing.get();
+        }
+
         String shortCode;
 
         do{

@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class UrlWebController {
-    @GetMapping("")
-    public String home(@RequestParam String param) {
+    @GetMapping("/home")
+    public String home() {
         return "index";
     }
     
