@@ -8,6 +8,8 @@ import com.ankit.url_shortener.DTO.ShortUrlRequest;
 import com.ankit.url_shortener.model.ShortUrl;
 import com.ankit.url_shortener.service.UrlShortenerService;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,15 +26,19 @@ public class UrlApiController {
     private final UrlShortenerService urlShortenerService;
 
     @PostMapping
-    public ShortUrl createShortUrl(@RequestBody ShortUrlRequest request) {
+    public ResponseEntity<ShortUrl> createShortUrl(@RequestBody ShortUrlRequest request) {
         
         ShortUrl shorturl = urlShortenerService.shortenUrl(request.getOriginalUrl());
-        return shorturl;
+        return ResponseEntity.status(HttpStatus.CREATED).body(shorturl);
     }
     
     @GetMapping("/{shortCode}")
-    public ShortUrl getOriginalUrl(@PathVariable String shortCode) {
-        return urlShortenerService.getOriginalUrl(shortCode);
+    public ResponseEntity<ShortUrl> getOriginalUrl(@PathVariable String shortCode) {
+        ShortUrl response = urlShortenerService.getOriginalUrl(shortCode);
+        if(response == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
     }
     @GetMapping("/all-codes")
     public List<String> getAllShortCodes() {

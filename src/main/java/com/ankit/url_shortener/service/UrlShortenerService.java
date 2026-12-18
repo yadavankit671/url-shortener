@@ -49,9 +49,9 @@ public class UrlShortenerService {
     }
 
     public ShortUrl getOriginalUrl(String shortCode){
-        ShortUrl shorturl =  repository.findByShortCode(shortCode).orElseThrow(
-            () -> new RuntimeException("URL not found!!")
+        ShortUrl shorturl =  repository.findByShortCode(shortCode).orElse(null
         );
+        if(shorturl == null) return null;
         shorturl.updateClickCount();
         repository.save(shorturl);
         return shorturl;
